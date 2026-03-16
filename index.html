@@ -1,13 +1,129 @@
 <!DOCTYPE html>
-<html>
+<html lang="uz">
 <head>
-    <title>Mening birinchi saytim</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taomlar & Dostavka | Mening saytim</title>
+  <style>
+    :root {
+      --bg: #f7f8ff;
+      --card: #ffffff;
+      --primary: #2d3a6e;
+      --accent: #f76c6c;
+      --text: #1d2b47;
+      --muted: #5b6480;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: radial-gradient(circle at top, #f7f8ff 0%, #e9ecff 100%); color: var(--text); line-height: 1.5; }
+    .page { width: min(1100px, 94vw); margin: 0 auto; padding: 0.8rem; }
+    header { margin: 1rem 0 1.2rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .logo { font-weight: 800; color: var(--primary); font-size: 1.2rem; letter-spacing: -0.01em; }
+    nav { display: flex; gap: 0.8rem; }
+    nav a { color: var(--primary); text-decoration: none; font-weight: 600; font-size: 0.9rem; border: 1px solid transparent; padding: 0.45rem 0.7rem; border-radius: 999px; transition: all .2s ease; }
+    nav a:hover { background: #e7eafe; border-color: #c9d0f0; }
+
+    .hero { background: var(--card); border-radius: 18px; padding: 1.3rem; box-shadow: var(--shadow); display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    .hero h1 { color: var(--primary); font-size: clamp(1.65rem, 5vw, 2.5rem); letter-spacing: -0.03em; }
+    .hero p { color: var(--muted); max-width: 620px; font-size: 1rem; }
+    .hero .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { border-radius: 10px; border: 0; cursor: pointer; font-weight: 700; padding: 0.65rem 1rem; font-size: 0.9rem; }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-secondary { background: #eef0ff; color: var(--primary); }
+
+    .grid { margin-top: 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .card { background: var(--card); border-radius: 15px; padding: 1rem; box-shadow: var(--shadow); border: 1px solid #edf0ff; }
+    .card h3 { margin-bottom: 0.25rem; font-size: 1.1rem; color: #1e2f65; }
+    .card p { color: #58607e; font-size: 0.9rem; margin-bottom: 0.8rem; }
+    .price { font-weight: 700; color: #2d3a6e; }
+
+    section { margin-top: 1rem; }
+    h2 { margin: 1.2rem 0 0.6rem; color: #233164; }
+    .features { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+    .feature { background: #fff; border-radius: 12px; border: 1px solid #eef1ff; padding: 0.7rem 0.8rem; box-shadow: 0 4px 14px rgba(20, 30, 70, 0.06); }
+    .feature strong { display: block; margin-bottom: 0.2rem; color: #22305f; }
+
+    footer { margin: 1.5rem 0 1rem; text-align: center; color: #59607f; font-size: 0.9rem; }
+    @media (min-width: 760px) { .hero { grid-template-columns: 1.1fr 0.9fr; align-items: center; } }
+  </style>
 </head>
-
 <body>
-    <h1>Hush kelibsiz!</h1>
-    <h2>Qadrli mijoz</h2>
-    <p>Buyurtma taomlar</p>
-</body>
+  <main class="page">
+    <header>
+      <div class="logo">Taom+ Dastavka</div>
+      <nav>
+        <a href="#menu">Menu</a>
+        <a href="#about">Biz haqimizda</a>
+        <a href="#contact">Bog'lanish</a>
+      </nav>
+    </header>
 
+    <section class="hero">
+      <div>
+        <p style="font-size:0.8rem; text-transform: uppercase; letter-spacing:0.08em; color:#7d86ac;">Katta chegirma & eng tez yetkazish</p>
+        <h1>Bugun ham, ertaga ham eng mazali ovqatlar</h1>
+        <p>Biz siz uchun yangi retseptlar tayyorlab, sifatli va tez yetkazib beramiz. toza ingredientlar, mazali retseptlar va eng yaxshi narxlar bilan sizning sevimli taomingizni jo'natamiz.</p>
+        <div class="actions">
+          <button class="btn btn-primary">Buyurtma berish</button>
+          <button class="btn btn-secondary">Telefon: +998 90 123 45 67</button>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <h3>Bizning eng mashhurlari</h3>
+          <p class="price">🎉 30+ ta yangi taomlar</p>
+          <div class="grid">
+            <div class="card"><h3>Plov</h3><p>Oddiy, an'anaviy va mazali.</p><span class="price">35,000 so'm</span></div>
+            <div class="card"><h3>Shashlik</h3><p>Yog'li va to'liq ingredientlar.</p><span class="price">40,000 so'm</span></div>
+            <div class="card"><h3>Salat</h3><p>Yangilik va tozalash.</p><span class="price">22,000 so'm</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <h2>Taomlar ro'yxati</h2>
+      <div id="dish-list" class="grid"></div>
+    </section>
+
+    <section id="about">
+      <h2>Biz haqimizda</h2>
+      <div class="features">
+        <div class="feature"><strong>Tez yetkazish</strong> 30 daqiqa ichida yetkazib berish.
+</div>
+        <div class="feature"><strong>Sifat kafolati</strong> Yarim tayyorlashdan keyin ham yangi.
+</div>
+        <div class="feature"><strong>Doimiy chegirmalar</strong> Talabalar va oilalar uchun maxsus narxlar.
+</div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Bog'lanish</h2>
+      <p>Manzil: Toshkent sh., Amir Temur 12<br>Telefon: +998 90 123 45 67</p>
+    </section>
+  </main>
+  <script>
+    const dishes = [
+      { name: "Spaghetti Carbonara", price: 12.99 },
+      { name: "Margherita Pizza", price: 10.49 },
+      { name: "Caesar Salad", price: 8.99 },
+      { name: "Grilled Salmon", price: 15.99 },
+      { name: "Beef Tacos", price: 9.99 },
+      { name: "Chocolate Lava Cake", price: 6.49 }
+    ];
+
+    const list = document.getElementById("dish-list");
+    if (list) {
+      list.innerHTML = dishes
+        .map(
+          dish => `<article class="card"><h3>${dish.name}</h3><p>Yoqimli taomlardan biri.</p><span class="price">$${dish.price.toFixed(2)}</span></article>`
+        )
+        .join("");
+    }
+  </script>
+  <footer>© 2026 Taom+ Dastavka. Sizning eng ishonchli taom dostavkangiz.</footer>
+</body>
 </html>
